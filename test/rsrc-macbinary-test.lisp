@@ -2,7 +2,7 @@
 ;;;; The fixed bytes are what modus's mac68k-chain.py wrote -- an application whose
 ;;;; MacBinary file and resource fork Mac OS 7.5.3 launched (MAME's Quadra 950) --
 ;;;; for the same input; then round trips, names, and a bad CRC.  Needs cram (CRAM,
-;;;; else the workspace's cram/ beside fs-apple).  Portable CL (sbcl --script).  The
+;;;; else the workspace's cram/ beside fs-apple).  Portable CL ($LISP --script).  The
 ;;;; last line is "RSRC-MACBINARY-TEST PASS" or "RSRC-MACBINARY-TEST FAIL".
 
 (unless (find-package "CRAM")
@@ -12,8 +12,9 @@
                   (merge-pathnames "../../cram/" *load-truename*))))
     (load (merge-pathnames "src/packages.lisp" dir))
     (load (merge-pathnames "src/crc16.lisp" dir))))
-(dolist (f '("package" "macroman" "apm" "packbits" "resource-fork" "macbinary"))
-  (load (merge-pathnames (format nil "../lib/~A.lisp" f) *load-truename*)))
+(unless (find-package "FS-APPLE")          ; else bin/test, with the system loaded
+  (dolist (f '("package" "macroman" "apm" "packbits" "resource-fork" "macbinary"))
+    (load (merge-pathnames (format nil "../lib/~A.lisp" f) *load-truename*))))
 
 (defvar *fails* 0)
 (defun check (ok label) (unless ok (incf *fails*) (format t "FAIL: ~a~%" label)))

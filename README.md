@@ -35,5 +35,19 @@ MacBinary needs [cram](https://github.com/modus-lisp/cram) (`fs-apple.asd` depen
 
 ## Tests
 
-`test/apm-test.lisp` is a plain CL script: `sbcl --script test/apm-test.lisp`,
-or the same file under Modus. Its last line is `APM-TEST PASS` or `APM-TEST FAIL`.
+```sh
+bin/test
+# fs-apple: every test passed
+```
+
+runs every script in `test/` in one image (offline, a few seconds), and exits 0 only if
+all pass. It needs [cram](https://github.com/modus-lisp/cram) checked out beside this
+repo. `bin/test` is a Lisp file that runs on `$LISP` (default `sbcl`): `LISP=modus bin/test`.
+
+Each `test/*-test.lisp` is also a plain CL script that a bare Lisp runs alone, loading
+`lib/` and cram's files itself: `$LISP --script test/apm-test.lisp`, or the same file
+under Modus. Its last line is `APM-TEST PASS` or `APM-TEST FAIL`.
+
+## License
+
+MIT; see `LICENSE`.

@@ -4,7 +4,7 @@
 ;;;; a zero chunk behind a 'bcem' map.  (Checked separately on real Disk Copy 6
 ;;;; images, Allegro CL 1.2.2's two floppies: byte for byte the disks modus's
 ;;;; ndif.py made, which machfs read as HFS.)  Needs cram (CRAM, else ../cram).
-;;;; sbcl --script; the last line is "APPLEDOUBLE-DISKCOPY-TEST PASS" or "... FAIL".
+;;;; $LISP --script; the last line is "APPLEDOUBLE-DISKCOPY-TEST PASS" or "... FAIL".
 
 (unless (find-package "CRAM")
   (let* ((env (sb-ext:posix-getenv "CRAM"))
@@ -14,8 +14,9 @@
     (load (merge-pathnames "src/packages.lisp" dir))
     (load (merge-pathnames "src/crc16.lisp" dir))
     (load (merge-pathnames "src/adc.lisp" dir))))
-(dolist (f '("package" "macroman" "apm" "packbits" "resource-fork" "macbinary" "appledouble" "diskcopy"))
-  (load (merge-pathnames (format nil "../lib/~A.lisp" f) *load-truename*)))
+(unless (find-package "FS-APPLE")          ; else bin/test, with the system loaded
+  (dolist (f '("package" "macroman" "apm" "packbits" "resource-fork" "macbinary" "appledouble" "diskcopy"))
+    (load (merge-pathnames (format nil "../lib/~A.lisp" f) *load-truename*))))
 
 (defvar *fails* 0)
 (defun check (ok label) (unless ok (incf *fails*) (format t "FAIL: ~a~%" label)))

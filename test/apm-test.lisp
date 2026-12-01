@@ -1,11 +1,12 @@
 ;;;; test/apm-test.lisp -- lib/apm.lisp: write a disk, read it back, and check the
 ;;;; driver checksum against values Apple's algorithm gives (pdisk's, as
 ;;;; modus's scripts/mac68k-hd.py computed them for disks MAME's ROMs booted).
-;;;; Portable CL: run it with sbcl --script, or under Modus.  The last line is
+;;;; Portable CL: run it with $LISP --script, or under Modus.  The last line is
 ;;;; "APM-TEST PASS" or "APM-TEST FAIL".
 
-(load (merge-pathnames "../lib/package.lisp" *load-truename*))
-(load (merge-pathnames "../lib/apm.lisp" *load-truename*))
+(unless (find-package "FS-APPLE")          ; else bin/test, with the system loaded
+  (load (merge-pathnames "../lib/package.lisp" *load-truename*))
+  (load (merge-pathnames "../lib/apm.lisp" *load-truename*)))
 
 (defvar *checks* 0)
 (defvar *fails* 0)

@@ -6,7 +6,7 @@
 ;;;; the Desktop file and a startup application.  (Checked separately on real
 ;;;; volumes: System 6.0.8 and 7.5.3, MCL and Allegro floppies, the period-Lisp
 ;;;; volumes -- read identically to machfs on 17, rewritten byte for byte on 6.)
-;;;; Needs cram (CRAM, else ../cram).  sbcl --script; the last line is
+;;;; Needs cram (CRAM, else ../cram).  $LISP --script; the last line is
 ;;;; "HFS-TEST PASS" or "HFS-TEST FAIL".
 
 (unless (find-package "CRAM")
@@ -17,8 +17,9 @@
     (load (merge-pathnames "src/packages.lisp" dir))
     (load (merge-pathnames "src/crc16.lisp" dir))
     (load (merge-pathnames "src/deflate.lisp" dir))))
-(dolist (f '("package" "macroman" "apm" "packbits" "resource-fork" "macbinary" "appledouble" "diskcopy" "hfs"))
-  (load (merge-pathnames (format nil "../lib/~A.lisp" f) *load-truename*)))
+(unless (find-package "FS-APPLE")          ; else bin/test, with the system loaded
+  (dolist (f '("package" "macroman" "apm" "packbits" "resource-fork" "macbinary" "appledouble" "diskcopy" "hfs"))
+    (load (merge-pathnames (format nil "../lib/~A.lisp" f) *load-truename*))))
 
 (defvar *fails* 0)
 (defun check (ok label) (unless ok (incf *fails*) (format t "FAIL: ~a~%" label)))

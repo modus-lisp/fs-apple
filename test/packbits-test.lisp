@@ -1,9 +1,10 @@
 ;;;; test/packbits-test.lisp -- lib/packbits.lisp: TN1023's own example, round
-;;;; trips over runs, literals and their boundaries.  Portable CL (sbcl --script,
+;;;; trips over runs, literals and their boundaries.  Portable CL ($LISP --script,
 ;;;; or Modus).  The last line is "PACKBITS-TEST PASS" or "PACKBITS-TEST FAIL".
 
-(load (merge-pathnames "../lib/package.lisp" *load-truename*))
-(load (merge-pathnames "../lib/packbits.lisp" *load-truename*))
+(unless (find-package "FS-APPLE")          ; else bin/test, with the system loaded
+  (load (merge-pathnames "../lib/package.lisp" *load-truename*))
+  (load (merge-pathnames "../lib/packbits.lisp" *load-truename*)))
 
 (defvar *checks* 0)
 (defvar *fails* 0)
